@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EYESHIRVAAD | Eye-Blink Communication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <header class="topbar">
+      <div class="brand">EYESHIRVAAD</div>
+      <nav>
+        <a href="#live-demo">Live Demo</a>
+        <a href="#communication">Communication</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Healthcare Innovation</p>
+          <h1 class="hero-title">Eye Blink–Based Assistive Communication System for Paralyzed Patients</h1>
+          <p>
+            EYESHIRVAAD enables real-time blink-based communication with webcam-only
+            tracking. It detects blinks using <strong>EAR</strong> and
+            <strong>facial landmarks</strong> for accessible interaction.
+          </p>
+          <a class="cta" href="#live-demo">Try Live Detection</a>
+        </div>
+        <div class="hero-card">
+          <h3>Live Status</h3>
+          <p><span id="statusDot" class="dot idle"></span><span id="statusText">Camera not started</span></p>
+          <p>EAR: <strong id="earValue">0.000</strong></p>
+          <p>Total Blinks: <strong id="blinkCount">0</strong></p>
+        </div>
+      </section>
+
+      <section id="live-demo" class="panel">
+        <div class="panel-head">
+          <h2>Real-Time Blink Detection</h2>
+          <div class="panel-actions">
+            <span id="calibrationBadge" class="badge badge-idle">Not calibrated</span>
+            <button id="toggleCamera" class="btn">Start Camera</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <label for="sensitivitySlider">Sensitivity</label>
+          <input id="sensitivitySlider" type="range" min="0.140" max="0.280" step="0.001" value="0.220" />
+          <span id="sensitivityValue">0.220</span>
+        </div>
+
+        <div class="demo-grid">
+          <div class="video-wrap">
+            <video id="video" playsinline></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <div class="metrics">
+            <div class="metric-card">
+              <p>Current EAR</p>
+              <h3 id="earMetric">0.000</h3>
+            </div>
+            <div class="metric-card">
+              <p>Blink Threshold</p>
+              <h3 id="thresholdMetric">0.220</h3>
+            </div>
+            <div class="metric-card">
+              <p>Blinks Per Minute</p>
+              <h3 id="bpmMetric">0</h3>
+            </div>
+            <div class="metric-card">
+              <p>Detector State</p>
+              <h3 id="detectorState">Idle</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="communication" class="panel">
+        <h2>Blink Communication Console</h2>
+        <p class="subtext">Use blink patterns to trigger simple phrases.</p>
+        <div class="comm-grid">
+          <div class="pattern-guide">
+            <h3>Pattern Map</h3>
+            <ul>
+              <li><strong>1 blink</strong> → "Yes"</li>
+              <li><strong>2 blinks</strong> → "No"</li>
+              <li><strong>3 blinks</strong> → "Need Help"</li>
+            </ul>
+            <p class="small">Patterns are read in a 3-second window.</p>
+          </div>
+          <div class="message-box" id="messageBox">
+            Waiting for blink pattern...
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
